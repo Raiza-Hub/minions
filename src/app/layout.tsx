@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Teacher Upload",
-  description: "A teaching materials workspace built with Next.js and Convex.",
+  title: "Minion",
+  description: "Effortless term-sheet processing.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

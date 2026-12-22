@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { FaqSection } from "@/components/faq-section";
 import { HomePage } from "@/components/home-page";
+import { SiteFooter } from "@/components/site-footer";
 import { WorkflowCanvas } from "@/components/workflow-canvas";
 
 export default function Page() {
@@ -31,6 +33,8 @@ export default function Page() {
         </div>
       </main>
       <WorkflowCanvas />
+      <FaqSection />
+      <SiteFooter />
     </>
   );
 }

@@ -7,10 +7,13 @@ import {
   Expand,
   Files,
   Image,
+  LogOut,
   Video,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { XlsxFileIcon } from "@/components/xlsx-file-icon";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 import {
   sampleOutputFiles,
   sampleRecordings,
@@ -41,10 +44,14 @@ export function WorkflowOutputAside({
   onPreviewFile: (file: File) => void;
   hidden: boolean;
 }) {
+  const { data: session, isPending: isSessionPending } =
+    authClient.useSession();
   const [selectedScreenshotIndex, setSelectedScreenshotIndex] = useState<
     number | null
   >(null);
   const [filePreviewError, setFilePreviewError] = useState<string | null>(null);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const screenshotTriggerRef = useRef<HTMLButtonElement | null>(null);
   const screenshots =
     output?.screenshots ?? (output === undefined ? sampleScreenshots : []);
@@ -91,6 +98,20 @@ export function WorkflowOutputAside({
 
     if (!file.url) {
       window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    }
+  }
+
+  async function handleSignOut() {
+    setSignOutError(null);
+    setIsSigningOut(true);
+
+    try {
+      const { error } = await authClient.signOut();
+      if (error) setSignOutError("Could not sign out. Please try again.");
+    } catch {
+      setSignOutError("Could not sign out. Please try again.");
+    } finally {
+      setIsSigningOut(false);
     }
   }
 
@@ -359,6 +380,26 @@ export function WorkflowOutputAside({
               </p>
             ) : null}
           </OutputAccordionCard>
+
+          {!isSessionPending && session?.user ? (
+            <div className="pt-1">
+              <Button
+                aria-busy={isSigningOut}
+                className="w-full justify-start gap-2 px-2.5 text-muted-foreground hover:text-foreground"
+                isLoading={isSigningOut}
+                onClick={() => void handleSignOut()}
+                variant="ghost"
+              >
+                <LogOut className="size-4" aria-hidden="true" />
+                Sign out
+              </Button>
+              {signOutError ? (
+                <p className="mt-1 px-2 text-xs text-red-300" role="alert">
+                  {signOutError}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </aside>
       {selectedScreenshotIndex !== null ? (

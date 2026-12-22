@@ -29,8 +29,11 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --animate-animated-beam: animated-beam var(--animated-beam-duration, 5s) ease-in-out var(--animated-beam-delay, 0s) infinite backwards;
-  --animate-animated-beam-reverse: animated-beam-reverse var(--animated-beam-duration, 5s) ease-in-out var(--animated-beam-delay, 0s) infinite backwards;
+  --animate-animated-beam: animated-beam var(--animated-beam-duration, 5s)
+    ease-in-out var(--animated-beam-delay, 0s) infinite backwards;
+  --animate-animated-beam-reverse: animated-beam-reverse
+    var(--animated-beam-duration, 5s) ease-in-out var(--animated-beam-delay, 0s)
+    infinite backwards;
   --color-warning-foreground: var(--warning-foreground);
   --color-warning: var(--warning);
   --color-success-foreground: var(--success-foreground);
@@ -39,19 +42,27 @@
   --color-info: var(--info);
   --color-destructive-foreground: var(--destructive-foreground);
   @keyframes animated-beam {
-  from {
-    stroke-dashoffset: var(--animated-beam-length);
+    from {
+      stroke-dashoffset: var(--animated-beam-length);
     }
-  to {
-    stroke-dashoffset: calc(var(--animated-beam-length) - 1.45px);
+    to {
+      stroke-dashoffset: calc(var(--animated-beam-length) - 1.45px);
     }
   }
   @keyframes animated-beam-reverse {
-  from {
-    stroke-dashoffset: -1px;
+    from {
+      stroke-dashoffset: -1px;
     }
-  to {
-    stroke-dashoffset: 0.45px;
+    to {
+      stroke-dashoffset: 0.45px;
+    }
+  }
+  --animate-highlight-text: highlight-text
+    var(--highlight-text-duration, 1000ms) cubic-bezier(0.45, 0, 0.2, 1)
+    var(--highlight-text-delay, 0ms) both;
+  @keyframes highlight-text {
+    from {
+      background-size: 0% 100%;
     }
   }
 }
@@ -87,20 +98,53 @@
 }
 
 @layer base {
-  * { @apply border-border outline-ring/50; }
-  html { @apply bg-background font-sans; }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans;
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-background text-foreground;
     font-size: 16px;
     line-height: 1.6;
   }
-  h1 { font-size: 44px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
-  h2 { font-size: 24px; font-weight: 600; line-height: 1.2; }
-  h3 { font-size: 16.8px; font-weight: 600; line-height: 1.6; }
-  code, pre { @apply font-mono; }
-  code { font-size: 0.85em; }
-  pre { font-size: 13px; }
-  pre code { font-size: inherit; }
+  h1 {
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  h3 {
+    font-size: 16.8px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  code,
+  pre {
+    @apply font-mono;
+  }
+  code {
+    font-size: 0.85em;
+  }
+  pre {
+    font-size: 13px;
+  }
+  pre code {
+    font-size: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 .dark {

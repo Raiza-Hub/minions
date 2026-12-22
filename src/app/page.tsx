@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HomePage } from "@/components/home-page";
+import { WorkflowCanvas } from "@/components/workflow-canvas";
 
 export default function Page() {
   return (
@@ -29,6 +30,7 @@ export default function Page() {
           </p>
         </div>
       </main>
+      <WorkflowCanvas />
     </>
   );
 }

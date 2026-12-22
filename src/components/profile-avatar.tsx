@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AvatarSkeleton from "@/components/avatar-skeleton";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export type NavbarUser = {
   name?: string | null;
@@ -21,7 +22,7 @@ export default function ProfileAvatar({ user }: { user: NavbarUser }) {
       {user.image && failedImage !== user.image ? (
         <>
           {loadedImage !== user.image && <AvatarSkeleton />}
-          <img
+          <Image
             src={user.image}
             alt=""
             width={32}
@@ -33,6 +34,7 @@ export default function ProfileAvatar({ user }: { user: NavbarUser }) {
             )}
             onLoad={() => setLoadedImage(user.image ?? null)}
             onError={() => setFailedImage(user.image ?? null)}
+            preload
           />
         </>
       ) : initial}

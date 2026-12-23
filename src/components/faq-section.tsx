@@ -121,7 +121,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto mt-24 w-full max-w-180 scroll-mt-6 px-6 pb-20 max-sm:mt-20"
+      className="mx-auto mt-8 w-full max-w-180 scroll-mt-6 px-6 pb-12 max-sm:mt-6"
     >
       <h2 id="faq-heading">FAQ</h2>
 

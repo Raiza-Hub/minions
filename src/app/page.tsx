@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <HomePage />
-      <main className="mx-auto w-full max-w-180 px-6 pb-16 pt-11 max-sm:pt-8">
+      <main className="mx-auto w-full max-w-180 px-6 pb-8 pt-11 max-sm:pt-8">
         <header className="flex flex-col items-center text-center">
           <Image
             src="/minion_logo.png"

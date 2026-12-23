@@ -142,14 +142,16 @@ export function WorkflowCanvas({
   return (
     <>
       <section
+        id="workflow"
         aria-labelledby="workflow-heading"
-        className="relative mx-auto mt-10 w-full max-w-280 px-6 pb-20 min-[1440px]:px-0"
+        className="relative mx-auto mt-8 w-full max-w-280 scroll-mt-6 px-6 pb-8 min-[1440px]:px-0"
       >
         <div className="mx-auto w-full max-w-180">
           <header className="mb-4">
-            <h2 id="workflow-heading">Term-sheet workflow</h2>
+            <h2 id="workflow-heading">Start a term-sheet run</h2>
             <p className="mt-2 text-base leading-[1.6] text-muted-foreground">
-              Start a workflow to prepare and submit your term sheets.
+              Upload your CA and exam workbooks, then add your portal details to
+              begin.
             </p>
           </header>
 

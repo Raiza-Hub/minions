@@ -1,43 +1,52 @@
 "use client";
 
-import { LoaderCircle, NigerianNaira } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import AvatarSkeleton from "@/components/avatar-skeleton";
 import ProfileAvatar, { type NavbarUser } from "@/components/profile-avatar";
-import { cn } from "@/lib/utils";
 
 type NavbarProps = {
   user?: NavbarUser | null;
   isLoading?: boolean;
-  balance?: number;
+  runsRemaining?: number;
+  runLimit?: number;
   onSignIn?: () => void | Promise<void>;
-  onBilling?: () => void;
 };
-
-const nairaFormatter = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN",
-  currencyDisplay: "narrowSymbol",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
 
 export default function Navbar({
   user = null,
   isLoading = false,
-  balance = 0,
+  runsRemaining = 0,
+  runLimit = 5,
   onSignIn,
-  onBilling,
 }: NavbarProps) {
   const [signingIn, setSigningIn] = useState(false);
   const [message, setMessage] = useState("");
   const displayName = user?.name?.trim() || user?.email?.trim() || "User";
   const email = user?.email?.trim();
-  const balanceAmount = nairaFormatter
-    .formatToParts(balance)
-    .filter((part) => part.type !== "currency" && part.type !== "literal")
-    .map((part) => part.value)
-    .join("");
+  const safeRunLimit = Math.max(0, Math.floor(runLimit));
+  const safeRunsRemaining = Math.min(
+    safeRunLimit,
+    Math.max(0, Math.floor(runsRemaining)),
+  );
+  const runStatus =
+    safeRunLimit === 0 || safeRunsRemaining <= safeRunLimit * 0.2
+      ? "low"
+      : safeRunsRemaining <= safeRunLimit * 0.5
+        ? "medium"
+        : "healthy";
+  const runColors = {
+    low: {
+      text: "text-[#f87171]",
+    },
+    medium: {
+      text: "text-[#fbbf24]",
+    },
+    healthy: {
+      text: "text-[#91d5a6]",
+    },
+  }[runStatus];
 
   async function handleSignIn() {
     if (!onSignIn) {
@@ -66,33 +75,27 @@ export default function Navbar({
         aria-label="Main navigation"
         className="mx-auto flex w-full max-w-280 flex-wrap items-center justify-end gap-3 px-6 pt-3 font-sans text-[13.6px] font-normal leading-[1.6] sm:gap-4"
       >
-        <a className={navLink} href="#faq">
+        <Link className={navLink} href="/">
+          Home
+        </Link>
+        <span aria-hidden="true" className="h-4 w-px bg-border" />
+        <Link className={navLink} href="/#faq">
           FAQ
-        </a>
+        </Link>
         <span aria-hidden="true" className="h-4 w-px bg-border" />
         {isLoading ? (
           <AvatarSkeleton />
         ) : user ? (
           <>
-            <button
-              type="button"
-              onClick={onBilling}
-              disabled={!onBilling}
-              className={cn(navLink, "disabled:cursor-default")}
-            >
+            <Link className={navLink} href="/billing">
               Billing
-            </button>
+            </Link>
             <span aria-hidden="true" className="h-4 w-px bg-border" />
             <span
-              aria-label={`Balance ${nairaFormatter.format(balance)}`}
-              className="inline-flex items-center gap-1.5 font-medium tabular-nums text-foreground"
+              aria-label={`${safeRunsRemaining} of ${safeRunLimit} runs remaining`}
+              className={`inline-flex min-h-8 items-center tabular-nums text-[13.6px] font-medium ${runColors.text}`}
             >
-              <NigerianNaira
-                className="size-4 text-muted-foreground"
-                strokeWidth={1.7}
-                aria-hidden="true"
-              />
-              {balanceAmount}
+              {safeRunsRemaining} {safeRunsRemaining === 1 ? "run" : "runs"}
             </span>
             <span aria-hidden="true" className="h-4 w-px bg-border" />
             <div className="inline-flex min-w-0 items-center gap-2.5">
@@ -136,7 +139,7 @@ export default function Navbar({
       {message && !user && (
         <p
           role="status"
-          className="absolute right-6 top-full max-w-64 text-right text-sm text-muted-foreground"
+          className="absolute right-6 top-full max-w-64 text-right text-sm text-destructive"
         >
           {message}
         </p>

@@ -20,12 +20,13 @@ import {
 } from "@/components/ui/questionnaire";
 import { sampleScoreQuestion } from "../constants";
 
-export function SampleScoreQuestionnaire() {
+export function SampleScoreQuestionnaire({ onContinue }: { onContinue?: () => void }) {
   const [savedPreview, setSavedPreview] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSavedPreview(true);
+    onContinue?.();
   }
 
   return (

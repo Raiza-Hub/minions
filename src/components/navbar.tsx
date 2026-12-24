@@ -79,6 +79,10 @@ export default function Navbar({
           Home
         </Link>
         <span aria-hidden="true" className="h-4 w-px bg-border" />
+        <Link className={navLink} href="/about">
+          About Us
+        </Link>
+        <span aria-hidden="true" className="h-4 w-px bg-border" />
         <Link className={navLink} href="/#faq">
           FAQ
         </Link>

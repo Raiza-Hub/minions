@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { XlsxPreviewDialog } from "@/components/xlsx-preview-dialog";
-import { sampleCancelledRun, sampleScoreQuestion } from "./constants";
+import { sampleCancelledRun, sampleScoreQuestion, sampleOutputFiles } from "./constants";
 import { AiNode } from "./nodes/ai-node";
 import { BrowserNode } from "./nodes/browser-node";
 import { FileNode } from "./nodes/file-node";
@@ -51,7 +51,8 @@ export function WorkflowCanvas({
     portalUrl: 0,
   });
   const [resetVersion, setResetVersion] = useState(0);
-  const activeQuestionCounts = isRunning
+  const [reviewStage, setReviewStage] = useState<"questions" | "approval" | null>(output === undefined ? "approval" : null);
+  const activeQuestionCounts = isRunning && reviewStage !== "approval"
     ? {
         ai:
           output?.activeQuestionCounts?.ai ??
@@ -80,6 +81,7 @@ export function WorkflowCanvas({
   function handleWorkflowClick() {
     if (isRunning) {
       setIsRunning(false);
+      setReviewStage(null);
       if (output === undefined) setDemoSummary(sampleCancelledRun);
       return;
     }
@@ -126,6 +128,7 @@ export function WorkflowCanvas({
     });
     if (output === undefined) setDemoSummary(undefined);
     setIsRunning(true);
+    setReviewStage("questions");
   }
 
   useEffect(() => {
@@ -188,6 +191,7 @@ export function WorkflowCanvas({
                   });
                   setDemoSummary(undefined);
                   setIsRunning(false);
+                  setReviewStage(null);
                   onClear?.();
                 }}
                 className="group absolute right-12 top-3 flex size-8 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -368,9 +372,7 @@ export function WorkflowCanvas({
               <AiNode
                 inputBeamId={aiInputBeamId}
                 outputBeamId={aiOutputBeamId}
-                questionCount={
-                  activeQuestionCounts?.ai ?? sampleScoreQuestion.length
-                }
+                questionCount={reviewStage === "questions" ? (activeQuestionCounts?.ai ?? sampleScoreQuestion.length) : 0}
               />
               <div
                 aria-hidden="true"
@@ -391,7 +393,7 @@ export function WorkflowCanvas({
                 inputBeamId={browserInputBeamId}
                 outputBeamId={browserOutputBeamId}
                 validationStatus={cardValidation.portalUrl}
-                questionCount={activeQuestionCounts?.browser}
+                questionCount={reviewStage === null && isRunning ? activeQuestionCounts?.browser : 0}
               />
               <div
                 aria-hidden="true"
@@ -400,7 +402,8 @@ export function WorkflowCanvas({
               <PreviewNode
                 beamId={previewBeamId}
                 outputBeamId={previewOutputBeamId}
-                files={previewFiles}
+                files={previewFiles.length ? previewFiles : reviewStage === "approval" ? sampleOutputFiles : []}
+                awaitingApproval={reviewStage === "approval"}
                 onPreviewFile={setPreviewingFile}
               />
               <div
@@ -416,6 +419,18 @@ export function WorkflowCanvas({
           demoSummary={output === undefined ? demoSummary : undefined}
           files={previewFiles}
           isRunning={isRunning}
+          reviewStage={reviewStage}
+          onReviewContinue={() => setReviewStage("approval")}
+          onApprove={() => {
+            setReviewStage(null);
+            if (output === undefined) {
+              setIsRunning(false);
+              setDemoSummary({
+                result: { status: "success", message: "Preview approval completed in the sample workflow." },
+                summary: [{ label: "Preview", value: "Approved" }],
+              });
+            }
+          }}
           onPreviewFile={setPreviewingFile}
           hidden={isExpanded}
         />

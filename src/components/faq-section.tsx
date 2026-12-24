@@ -61,22 +61,42 @@ const faqItems = [
     ),
   },
   {
-    question: "Can I review and edit the completed term sheets?",
+    question: "Can I review the sheets before submission?",
     answer: (
       <>
-        Yes. Review the XLSX previews in Minion, then{" "}
-        <ImportantPhrase text="edit values in the spreadsheet" /> and fill any
-        targeted missing-score inputs before continuing.
+        Yes. Review the XLSX previews in Minion and{" "}
+        <ImportantPhrase text="edit values in the spreadsheet" /> before
+        approving. Minion then uploads the sheets, checks the portal for issues,
+        and submits when the required conditions are met.
       </>
     ),
   },
   {
-    question: "Does Minion submit the term sheets automatically?",
+    question: "What should I do if a payment fails?",
     answer: (
       <>
-        Minion <ImportantPhrase text="waits for your preview approval" />. After
-        that, it uploads the sheets, checks the portal for issues, and submits
-        when the required conditions are met.
+        Check your billing history for the payment status before trying again.
+        If the payment is pending or your account was charged, contact support
+        with the payment reference so the charge can be checked.
+      </>
+    ),
+  },
+  {
+    question: "Can I request a refund?",
+    answer: (
+      <>
+        Refund eligibility has not been published yet. Contact support with your
+        purchase reference to ask about your options before making another
+        purchase.
+      </>
+    ),
+  },
+  {
+    question: "How can I get help with a run or billing issue?",
+    answer: (
+      <>
+        Contact support with the error message or payment reference when
+        available. Leave out portal passwords and student records.
       </>
     ),
   },
@@ -90,16 +110,7 @@ const faqItems = [
       </>
     ),
   },
-  {
-    question: "Will a run continue if I close the tab?",
-    answer: (
-      <>
-        The run can <ImportantPhrase text="continue in the background" />. It
-        pauses when it needs your input or approval, and you can return to the
-        active run when you reopen Minion.
-      </>
-    ),
-  },
+
 ];
 
 function ImportantPhrase({ text }: { text: string }) {

@@ -1,4 +1,5 @@
 import { FileSearch, Files, FolderSearch } from "lucide-react";
+import { AwaitingApprovalBadge } from "../badges";
 import { XlsxFileIcon } from "@/components/xlsx-file-icon";
 import type { WorkflowPreviewFile } from "../types";
 import { formatFileSize } from "../utils";
@@ -8,11 +9,13 @@ export function PreviewNode({
   outputBeamId,
   files,
   onPreviewFile,
+  awaitingApproval = false,
 }: {
   beamId: string;
   outputBeamId: string;
   files: WorkflowPreviewFile[];
   onPreviewFile: (file: File) => void;
+  awaitingApproval?: boolean;
 }) {
   return (
     <div className="relative z-10 w-full max-w-75 rounded-lg border border-border bg-card px-3 pb-3 pt-4">
@@ -36,7 +39,8 @@ export function PreviewNode({
 
       <div className="mb-3 flex items-center gap-2">
         <Files className="size-4.25 text-muted-foreground" aria-hidden="true" />
-        <h3 className="text-sm font-medium leading-5">Term sheets</h3>
+        <h3 className="flex-1 text-sm font-medium leading-5">Term sheets</h3>
+        {awaitingApproval && <AwaitingApprovalBadge />}
       </div>
 
       {files.length === 0 ? (
@@ -55,8 +59,15 @@ export function PreviewNode({
             <li key={file.id ?? `${file.name}-${index}`} className="min-w-0">
               <button
                 type="button"
-                disabled={!file.file}
-                onClick={() => file.file && onPreviewFile(file.file)}
+                onClick={async () => {
+                  if (file.file) return onPreviewFile(file.file);
+                  if (!file.url) return;
+                  try {
+                    const response = await fetch(file.url);
+                    if (!response.ok) return;
+                    onPreviewFile(new File([await response.blob()], file.name));
+                  } catch { /* File is unavailable. */ }
+                }}
                 aria-label={`Preview ${file.name}`}
                 title={file.file ? `Preview ${file.name}` : undefined}
                 className="flex w-full min-w-0 items-center gap-3 rounded-lg border border-transparent bg-muted px-2 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default"

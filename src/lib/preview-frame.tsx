@@ -91,7 +91,8 @@ const holdLocale = (base: HTMLElement, dir: string, lang: string | null) => {
     byKey = new Map();
     holders.set(base, byKey);
   }
-  let entry = byKey.get(key);
+  const localeMap = byKey;
+  let entry = localeMap.get(key);
   if (!entry) {
     const el = base.ownerDocument.createElement("div");
     el.setAttribute("data-slot", "popup-locale");
@@ -102,7 +103,7 @@ const holdLocale = (base: HTMLElement, dir: string, lang: string | null) => {
     el.style.display = "contents";
     base.append(el);
     entry = { count: 0, el };
-    byKey.set(key, entry);
+    localeMap.set(key, entry);
   }
   const held = entry;
   held.count += 1;
@@ -112,7 +113,7 @@ const holdLocale = (base: HTMLElement, dir: string, lang: string | null) => {
       held.count -= 1;
       if (held.count === 0) {
         held.el.remove();
-        byKey.delete(key);
+        localeMap.delete(key);
       }
     },
   };
@@ -177,6 +178,11 @@ export const usePopupContainer = (
   const [holder, setHolder] = useState<HTMLElement | null>(null);
   // A holder left for another stays until the popup has moved out of it.
   const left = useRef<(() => void)[]>([]);
+  const flushPendingReleases = useCallback(() => {
+    for (const release of left.current.splice(0)) {
+      release();
+    }
+  }, []);
 
   useLayoutEffect(() => {
     if (!(tracked && fragmentRefs)) {
@@ -204,19 +210,15 @@ export const usePopupContainer = (
     return () => {
       stop();
       held?.release();
-      for (const release of left.current.splice(0)) {
-        release();
-      }
+      flushPendingReleases();
       setHolder(null);
     };
-  }, [tracked]);
+  }, [tracked, flushPendingReleases]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs once the popup has rendered into the new holder.
   useLayoutEffect(() => {
-    for (const release of left.current.splice(0)) {
-      release();
-    }
-  }, [holder]);
+    flushPendingReleases();
+  }, [holder, flushPendingReleases]);
 
   const setFragment = useCallback((instance: unknown) => {
     fragment.current = instance as FragmentHandle | null;

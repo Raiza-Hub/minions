@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { XlsxFileIcon } from "@/components/xlsx-file-icon";
 import { Button } from "@/components/ui/button";
+import AgentGate from "@/components/ui/agent-gate";
 import { authClient } from "@/lib/auth-client";
 import {
   sampleOutputFiles,
@@ -36,6 +37,9 @@ export function WorkflowOutputAside({
   isRunning,
   onPreviewFile,
   hidden,
+  reviewStage,
+  onReviewContinue,
+  onApprove,
 }: {
   output?: WorkflowRunOutput;
   demoSummary?: Pick<WorkflowRunOutput, "result" | "summary">;
@@ -43,6 +47,9 @@ export function WorkflowOutputAside({
   isRunning: boolean;
   onPreviewFile: (file: File) => void;
   hidden: boolean;
+  reviewStage: "questions" | "approval" | null;
+  onReviewContinue: () => void;
+  onApprove: () => void;
 }) {
   const { data: session, isPending: isSessionPending } =
     authClient.useSession();
@@ -145,10 +152,14 @@ export function WorkflowOutputAside({
             title="Questions"
             icon={CircleQuestionMark}
             count={
-              output?.questions?.length ||
-              (output === undefined ? sampleScoreQuestion.length : undefined)
+              reviewStage === "approval"
+                ? (files.length ? files.length : sampleOutputFiles.length)
+                : output?.questions?.length ||
+                  (reviewStage === "questions" ? sampleScoreQuestion.length : undefined)
             }
             countAttention
+            countApproval={reviewStage === "approval"}
+            openByDefault={reviewStage === "approval" || reviewStage === "questions"}
           >
             {output?.questions?.length ? (
               <ul
@@ -164,8 +175,25 @@ export function WorkflowOutputAside({
                   </li>
                 ))}
               </ul>
-            ) : output === undefined ? (
-              <SampleScoreQuestionnaire />
+            ) : output === undefined && reviewStage === "approval" ? (
+              <div className="flex flex-col gap-3">
+                <AgentGate
+                  title="Approve term sheets?"
+                  description="Review both workbooks before approving the upload."
+                  showScope={false}
+                  reversible
+                  folderColor="#79afff"
+                  surfaceColor="#20334d"
+                  color="#d7e7ff"
+                  radius={14}
+                  width={348}
+                  onDecision={(decision) => {
+                    if (decision === "allow") onApprove();
+                  }}
+                />
+              </div>
+            ) : output === undefined && reviewStage === "questions" ? (
+              <SampleScoreQuestionnaire onContinue={onReviewContinue} />
             ) : (
               <OutputEmptyState title="No questions yet">
                 Minion will ask you here if it finds a score conflict or an
@@ -178,6 +206,7 @@ export function WorkflowOutputAside({
             title="Summary"
             icon={ClipboardList}
             count={summaryDetails?.length}
+            openByDefault={reviewStage === null}
           >
             {summaryResult || summaryDetails?.length ? (
               <WorkflowSummaryContent
@@ -203,7 +232,6 @@ export function WorkflowOutputAside({
             title="Screenshots"
             icon={Image}
             count={screenshots.length}
-            openByDefault
           >
             {screenshots.length ? (
               <div

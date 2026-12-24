@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const primaryLinks = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Workflow", href: "/#workflow" },
   { label: "FAQ", href: "/#faq" },
   { label: "Billing", href: "/billing" },
@@ -74,7 +75,7 @@ export function SiteFooter() {
                 >
                   <svg
                     aria-hidden="true"
-                    className="ize-4.75"
+                    className="size-5.5"
                     preserveAspectRatio="xMidYMid"
                     viewBox="0 0 256 256"
                   >

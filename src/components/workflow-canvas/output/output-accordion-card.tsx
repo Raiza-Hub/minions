@@ -6,6 +6,7 @@ export function OutputAccordionCard({
   icon: Icon,
   count,
   countAttention = false,
+  countApproval = false,
   openByDefault = false,
   children,
 }: {
@@ -13,6 +14,7 @@ export function OutputAccordionCard({
   icon: LucideIcon;
   count?: number;
   countAttention?: boolean;
+  countApproval?: boolean;
   openByDefault?: boolean;
   children: ReactNode;
 }) {
@@ -32,7 +34,9 @@ export function OutputAccordionCard({
         {count !== undefined && count > 0 ? (
           <span
             className={`min-w-5 rounded-full px-1.5 text-center text-[11px] font-bold leading-5 ${
-              countAttention
+              countApproval
+                ? "bg-[#20334d] text-[#a8ceff]"
+                : countAttention
                 ? "bg-[#3b2e16] text-[#f0c66e]"
                 : "bg-[#2A2B2B] text-muted-foreground"
             }`}

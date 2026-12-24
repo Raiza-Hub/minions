@@ -1,4 +1,4 @@
-import { CircleQuestionMark } from "lucide-react";
+import { CircleQuestionMark, ClipboardCheck } from "lucide-react";
 
 export function InputValidationBadge({ count }: { count: number }) {
   if (count === 0) return null;
@@ -27,6 +27,19 @@ export function AskingQuestionBadge({ count = 0 }: { count?: number }) {
         aria-hidden="true"
       />
       {count === 1 ? "Asking a question" : "Asking questions"}
+    </span>
+  );
+}
+
+export function AwaitingApprovalBadge() {
+  return (
+    <span
+      role="status"
+      aria-live="polite"
+      className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#20334d] px-1.5 py-1 text-[10px] font-semibold leading-none text-[#a8ceff]"
+    >
+      <ClipboardCheck aria-hidden="true" className="size-3 fill-current stroke-[#20334d]" />
+      Awaiting approval
     </span>
   );
 }

@@ -113,7 +113,7 @@ const faqItems = [
 
 ];
 
-function ImportantPhrase({ text }: { text: string }) {
+export function ImportantPhrase({ text }: { text: string }) {
   return (
     <strong className="font-semibold text-foreground">
       <HighlightText

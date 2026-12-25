@@ -12,7 +12,7 @@ const utilityGroups = [
   {
     label: "Support",
     id: "footer-support",
-    links: ["Help", "Contact"],
+    links: ["Help", "llms.txt"],
   },
   {
     label: "Legal",
@@ -107,9 +107,13 @@ export function SiteFooter() {
                 <ul className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   {group.links.map((link) => (
                     <li key={link}>
-                      <Link className={utilityLinkClassName} href="#">
-                        {link}
-                      </Link>
+                      {link === "llms.txt" ? (
+                        <a className={utilityLinkClassName} href="/llms.txt">{link}</a>
+                      ) : (
+                        <Link className={utilityLinkClassName} href={link === "Help" ? "/help" : "#"}>
+                          {link}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

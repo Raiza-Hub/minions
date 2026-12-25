@@ -50,11 +50,11 @@ const sampleTransactions: Transaction[] = [
 
 export function BillingHistory() {
   return (
-    <section aria-labelledby="billing-history-heading" className="mt-12">
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+    <section aria-labelledby="billing-history-heading" className="mt-10 sm:mt-12">
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div>
-          <h2 id="billing-history-heading">Billing history</h2>
-          <p className="mt-2 text-base leading-6 text-muted-foreground">
+          <h2 id="billing-history-heading" className="text-2xl font-semibold leading-[1.25] tracking-tight">Billing history</h2>
+          <p className="mt-1.5 text-base leading-6 text-muted-foreground">
             Plan purchases and payment status.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function BillingHistory() {
                   key={transaction.id}
                 >
                   <div className="col-start-1 row-start-1 min-w-0">
-                    <p className="text-[15px] font-semibold leading-5 text-foreground">
+                    <p className="text-base font-semibold leading-6 text-foreground">
                       {transaction.plan}
                     </p>
                     <p className="mt-0.5 text-sm leading-5 text-muted-foreground">
@@ -103,7 +103,7 @@ export function BillingHistory() {
                     {transaction.date}
                   </time>
 
-                  <span className="col-start-2 row-start-1 text-right text-[15px] font-semibold leading-5 tabular-nums text-foreground sm:col-start-3">
+                  <span className="col-start-2 row-start-1 text-right text-base font-semibold leading-6 tabular-nums text-foreground sm:col-start-3">
                     {transaction.amount}
                   </span>
 

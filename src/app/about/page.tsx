@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { HomePage } from "@/components/home-page";
 import { SiteFooter } from "@/components/site-footer";
@@ -12,19 +13,24 @@ export default function AboutPage() {
   return (
     <>
       <HomePage />
-      <main className="mx-auto w-full max-w-180 px-6 pb-20 pt-14 sm:pb-28 sm:pt-20">
-        <header className="mx-auto max-w-150 text-center">
-          <p className="mb-3 text-sm font-medium text-muted-foreground">About us</p>
-          <h1 className="text-[clamp(2.6rem,7vw,4.75rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-foreground">
-            It started with my mom.
-          </h1>
-          <p className="mx-auto mt-5 max-w-115 text-lg font-medium leading-relaxed text-muted-foreground sm:text-xl">
+      <main className="mx-auto w-full max-w-180 px-6 pb-12 pt-11 max-sm:pt-8">
+        <header className="flex flex-col items-center text-center">
+          <Image
+            src="/minion_logo.png"
+            alt=""
+            width={144}
+            height={144}
+            preload
+            className="mb-4 size-36 object-contain"
+          />
+          <h1 className="text-[clamp(2rem,4.5vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.035em] text-foreground">It started with my mom.</h1>
+          <p className="mt-3 max-w-115 text-[17.6px] font-normal leading-[1.5] text-muted-foreground">
             I wanted her to spend less time entering scores and be able to submit her term sheets on her own. That’s where Minion began.
           </p>
         </header>
 
-        <article className="mt-12 sm:mt-16">
-          <div className="mx-auto max-w-145 space-y-5 text-[17px] leading-[1.8] text-muted-foreground">
+        <article className="mt-10 sm:mt-12">
+          <div className="mx-auto max-w-[65ch] space-y-4 text-base leading-[1.7] text-muted-foreground">
             <p>
               My mom is a government teacher. She downloads her term-sheet templates and manually enters scores on her phone. Once she’s filled them in, she calls me to help upload them to the government portal.
             </p>
@@ -36,13 +42,13 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <blockquote className="mx-auto my-10 max-w-155 text-center sm:my-14">
-            <p className="text-[clamp(1.65rem,4vw,2.65rem)] font-medium leading-[1.25] tracking-[-0.045em] text-foreground">
+          <blockquote className="mx-auto my-8 max-w-145 text-center sm:my-10">
+            <p className="text-[clamp(1.375rem,3vw,1.875rem)] font-medium leading-[1.35] tracking-[-0.03em] text-foreground">
               “Why can’t I make it easier for her to enter the scores and submit the sheets herself?”
             </p>
           </blockquote>
 
-          <div className="mx-auto max-w-145 space-y-5 text-[17px] leading-[1.8] text-muted-foreground">
+          <div className="mx-auto max-w-[65ch] space-y-4 text-base leading-[1.7] text-muted-foreground">
             <p>
               She had already done the teaching and recorded the scores. I wanted her to spend less time transferring those same values between files and to be able to finish the submission without waiting for me.
             </p>
@@ -53,7 +59,7 @@ export default function AboutPage() {
               My hope is that teachers can get their time back and complete their term sheets with confidence, on their own terms.
             </p>
           </div>
-          <div className="mt-9 text-center">
+          <div className="mt-8 text-center">
             <Link href="/#workflow" className="inline-flex items-center rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
               Explore the workflow
             </Link>

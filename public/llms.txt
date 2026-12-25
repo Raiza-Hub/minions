@@ -1,0 +1,15 @@
+# Minion
+
+> Minion helps government teachers prepare and submit term sheets using CA and exam workbooks, with teacher review before submission.
+
+Minion guides teachers through workbook interpretation, portal access, sheet preparation, and submission. The following public resources describe the product, plans, and support options.
+
+## Product
+
+- [Minion overview](/llms/product.md): How term-sheet workflows work.
+- [About Minion](/llms/about.md): The story behind the product.
+
+## Billing and support
+
+- [Billing](/llms/billing.md): Available plans, prices, and included runs.
+- [Help](/llms/help.md): Common questions and support contact information.

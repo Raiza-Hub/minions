@@ -81,9 +81,9 @@ export function BillingPlans() {
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("basic");
 
   return (
-    <div className="grid gap-6 rounded-lg bg-[#1e1e1e] p-4 sm:p-5 lg:grid-cols-[minmax(16rem,0.86fr)_minmax(0,1.5fr)] lg:gap-8">
+    <div className="grid gap-6 rounded-lg bg-[#1e1e1e] p-5 sm:p-6 lg:grid-cols-[minmax(16rem,0.86fr)_minmax(0,1.5fr)] lg:gap-8">
       <section aria-labelledby="plans" className="min-w-0">
-        <h2 className="scroll-mt-6" id="plans">
+        <h2 className="scroll-mt-6 text-xl font-semibold leading-[1.3] tracking-tight" id="plans">
           Choose a plan
         </h2>
 
@@ -114,10 +114,10 @@ export function BillingPlans() {
               >
                 <span className="flex w-full min-w-0 items-center justify-between gap-3">
                   <span className="min-w-0">
-                    <span className="block text-[16.8px] font-semibold leading-[1.4] text-foreground">
+                    <span className="block text-base font-semibold leading-[1.4] text-foreground">
                       {plan.name}
                     </span>
-                    <span className="block text-[13.6px] leading-5 text-muted-foreground">
+                    <span className="mt-0.5 block text-sm leading-5 text-muted-foreground">
                       {plan.description}
                     </span>
                   </span>
@@ -156,13 +156,13 @@ export function BillingPlans() {
         className="min-w-0 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
         id="plan-benefits"
       >
-        <h2 id="plans-heading">Compare plan benefits</h2>
-        <p className="mt-1.5 text-[13.6px] leading-5 text-muted-foreground">
+        <h2 id="plans-heading" className="text-xl font-semibold leading-[1.3] tracking-tight">Compare plan benefits</h2>
+        <p className="mt-2 text-base leading-6 text-muted-foreground">
           See what both plans include and what Pro adds.
         </p>
 
         <div className="mt-5">
-          <h3 className="text-[16.8px] font-semibold leading-[1.4]">
+          <h3 className="text-base font-semibold leading-[1.4]">
             Included with every plan
           </h3>
           <ul className="mt-2.5 space-y-2.5">
@@ -174,7 +174,7 @@ export function BillingPlans() {
                 >
                   <BadgeCheck className="size-4.5 fill-current stroke-[#151616]" />
                 </span>
-                <span className="pt-1 text-[13.6px] leading-5 text-foreground">
+                <span className="pt-1 text-sm leading-5 text-foreground">
                   {benefit}
                 </span>
               </li>
@@ -184,7 +184,7 @@ export function BillingPlans() {
 
         <div className="mt-6">
           <div className="mb-2 flex items-end justify-between gap-3">
-            <h3 className="text-[16.8px] font-semibold leading-[1.4]">
+            <h3 className="text-base font-semibold leading-[1.4]">
               Pro adds
             </h3>
             <div
@@ -201,7 +201,7 @@ export function BillingPlans() {
                 className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                 key={benefit}
               >
-                <span className="text-[13.6px] leading-5 text-foreground">
+                <span className="text-sm leading-5 text-foreground">
                   {benefit}
                 </span>
                 <span className="grid w-18 shrink-0 grid-cols-2 gap-2">
